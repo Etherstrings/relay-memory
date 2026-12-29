@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "Relay Memory",
+    "title": [
+      "换了助手，谁还记得你叫停过？",
+      "Does the next assistant know you paused?"
+    ],
+    "lead": [
+      "将不同助手的项目记录合并成可检索的交接单。切换日期，查看当时的用户决定、回执与待核事项。",
+      "Merge project notes from Codex, Claude and Gemini into a searchable handoff. Inspect decisions, pauses and evidence as of a chosen time."
+    ],
+    "hint": [
+      "只接收主动标记的记录。助手回执不能改变用户决定。手动核实回执，分享前先检查脱敏结果。",
+      "Use explicit records. Assistant receipts cannot override user decisions. Verify evidence and inspect redactions before sharing."
+    ],
+    "slug": "relay-memory"
+  },
+  "labels": [
+    [
+      "叫停后",
+      "Paused"
+    ],
+    [
+      "回到第一天",
+      "Day one"
+    ],
+    [
+      "恢复并确认",
+      "Resumed"
+    ]
+  ]
+}

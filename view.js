@@ -1,0 +1,9 @@
+function view(){
+ const r=result, states={paused:t('暂停','Paused'),cancelled:t('取消','Cancelled'),done:t('已确认','Confirmed'),conflict:t('冲突','Conflict'),active:t('进行中','Active'),unknown:t('未决定','Undecided'),unconfirmed:t('缺回执','Unconfirmed')},g=r.tasks.find(a=>a.state==='paused')||r.tasks[0];
+ const list=r.tasks.map(a=>[a.task,states[a.state],a.decision?.text,a.receipt?.text]);
+ $('stage').innerHTML=cards(title(t('按任务合并','Task overview'))+table(t(['任务','状态','用户决定','最近回执'],['Task','State','User decision','Last receipt']),list)+note(r.asOf||t('所有记录','All records'))+'<button id="md" class="primary">'+t('导出交接单','Save handoff')+'</button><button id="ev">'+t('导出脱敏事件','Save events')+'</button>',g?.task||r.project,states[g?.state]||'—',g?.decision?.text||t('没有可用决定','No usable decision'),[[t('来源','Sources'),new Set(r.timeline.map(e=>e.source)).size],[t('任务','Tasks'),list.length],[t('复核项','Review flags'),r.tasks.reduce((a,b)=>a+b.warnings.length,0)]],g?.state==='paused'||r.review)+
+ '<section class="card extra"><div class="bar">'+title(t('查原始记录','Event history'))+'<input style="max-width:310px" id="find" type="text" aria-label="Search" placeholder="'+t('搜索任务、来源或正文','Search task, source or text')+'"></div><div id="rows"></div>'+note(r.tasks.flatMap(a=>a.warnings).join(' · '))+'</section>';
+ $('find').oninput=()=>{$('rows').innerHTML=table(t(['时间','助手','任务','角色','事件','摘要'],['Time','Source','Task','Role','Event','Excerpt']),r.timeline.filter(e=>Object.values(e).join(' ').toLowerCase().includes($('find').value.toLowerCase())).map(e=>[e.at,e.source,e.task,e.role,e.action,e.text]))};$('find').oninput();
+ $('md').onclick=()=>download(markdown(r),'handoff.md');
+ $('ev').onclick=()=>download(JSON.stringify({project:r.project,asOf:r.asOf,events:r.timeline},null,2),'events.json','application/json');
+}

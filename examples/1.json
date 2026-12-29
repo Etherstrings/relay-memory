@@ -1,0 +1,56 @@
+{
+  "project": "atlas",
+  "asOf": "2026-06-07T09:00:00+08:00",
+  "events": [
+    {
+      "id": "e1",
+      "project": "atlas",
+      "task": "release",
+      "at": "2026-06-01T09:00:00+08:00",
+      "source": "Claude",
+      "role": "user",
+      "action": "plan",
+      "text": "Prepare a preview build for QA."
+    },
+    {
+      "id": "e2",
+      "project": "atlas",
+      "task": "release",
+      "at": "2026-06-02T09:00:00+08:00",
+      "source": "Codex",
+      "role": "assistant",
+      "action": "receipt",
+      "text": "Build 18 passed unit tests."
+    },
+    {
+      "id": "e3",
+      "project": "atlas",
+      "task": "release",
+      "at": "2026-06-03T09:00:00+08:00",
+      "source": "Gemini",
+      "role": "user",
+      "action": "pause",
+      "text": "Hold release until mobile review."
+    },
+    {
+      "id": "e4",
+      "project": "atlas",
+      "task": "release",
+      "at": "2026-06-04T09:00:00+08:00",
+      "source": "Claude",
+      "role": "assistant",
+      "action": "receipt",
+      "text": "Build 18 is ready."
+    },
+    {
+      "id": "e5",
+      "project": "atlas",
+      "task": "mobile",
+      "at": "2026-06-05T09:00:00+08:00",
+      "source": "Codex",
+      "role": "user",
+      "action": "plan",
+      "text": "Check narrow screens."
+    }
+  ]
+}
